@@ -1,0 +1,145 @@
+# Default configuration for SupportForce
+
+app:
+  name: "SupportForce"
+  version: "1.0.0"
+  environment: "development"
+
+logging:
+  level: "INFO"
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
+  file: "logs/supportforce.log"
+
+data_generation:
+  start_date: "2023-01-01"
+  end_date: "2024-12-31"
+  random_seed: 42
+
+  ticket_volume:
+    baseline: 150  # Average tickets per day
+    seasonal_amplitude: 0.3  # 30% variation
+    weekend_reduction: 0.6  # 60% of weekday volume
+
+  channels:
+    email: 0.50
+    chat: 0.35
+    phone: 0.15
+
+  issue_types:
+    billing: 0.25
+    technical: 0.35
+    account: 0.20
+    feature_request: 0.15
+    other: 0.05
+
+  severity_distribution:
+    - 0.10  # Severity 1 (Critical)
+    - 0.20  # Severity 2 (High)
+    - 0.40  # Severity 3 (Medium)
+    - 0.20  # Severity 4 (Low)
+    - 0.10  # Severity 5 (Trivial)
+
+  resolution_time:
+    mean_minutes: 45
+    std_dev_minutes: 30
+    min_minutes: 5
+    max_minutes: 480  # 8 hours
+
+  ai_automation:
+    enabled: true
+    initial_rate: 0.20  # 20% of tickets automated
+    growth_rate: 0.05  # 5% growth per quarter
+
+forecasting:
+  model:
+    primary: "prophet"
+    fallback: "sarima"
+
+  prophet_params:
+    seasonality_mode: "multiplicative"
+    yearly_seasonality: true
+    weekly_seasonality: true
+    daily_seasonality: false
+    changepoint_prior_scale: 0.05
+    seasonality_prior_scale: 10
+
+  sarima_params:
+    order: [1, 1, 1]
+    seasonal_order: [1, 1, 1, 7]
+
+  validation:
+    method: "time_series_split"
+    n_splits: 3
+    test_size_days: 30
+
+  forecast:
+    horizon_days: 365
+    confidence_intervals: [0.80, 0.95]
+
+  performance_thresholds:
+    max_mape: 0.20  # 20%
+    min_coverage: 0.80  # 80% of actuals within prediction interval
+
+capacity_planning:
+  staffing:
+    tickets_per_agent_per_week: 40
+    working_hours_per_week: 40
+    buffer_percentage: 0.20  # 20% buffer for volatility
+    min_team_size: 2
+    max_quarterly_growth_rate: 0.50  # 50%
+
+  ai_automation_scenarios:
+    - 0.00  # No automation
+    - 0.10  # 10% reduction
+    - 0.30  # 30% reduction
+    - 0.50  # 50% reduction
+    - 0.70  # 70% reduction
+
+  costs:
+    fte_annual_salary: 80000
+    fte_benefits_multiplier: 1.30  # 30% benefits
+    training_cost_per_fte: 5000
+    ai_cost_per_ticket: 0.15
+    ai_implementation_fixed_cost: 100000
+
+dashboard:
+  title: "SupportForce: Predictive Staffing Intelligence"
+  theme: "light"
+  layout: "wide"
+
+  pages:
+    - name: "Overview"
+      icon: "📊"
+      enabled: true
+    - name: "Forecast"
+      icon: "📈"
+      enabled: true
+    - name: "Capacity"
+      icon: "👥"
+      enabled: true
+    - name: "Data Explorer"
+      icon: "🔍"
+      enabled: true
+
+  chart_defaults:
+    color_palette:
+      - "#1f77b4"
+      - "#ff7f0e"
+      - "#2ca02c"
+      - "#d62728"
+      - "#9467bd"
+    height: 400
+    margin:
+      t: 40
+      b: 40
+      l: 60
+      r: 40
+
+testing:
+  coverage_threshold: 0.80  # 80%
+  timeout_seconds: 300
+
+  performance:
+    dashboard_load_max_seconds: 2
+    forecast_generation_max_seconds: 30
+    data_generation_max_seconds: 60

@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Support Ticket Schema",
+  "type": "object",
+  "required": [
+    "timestamp",
+    "ticket_id",
+    "channel",
+    "issue_type",
+    "resolution_time_minutes",
+    "severity",
+    "ai_automated"
+  ],
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the ticket was created"
+    },
+    "ticket_id": {
+      "type": "string",
+      "pattern": "^TKT-[0-9]{8}$",
+      "description": "Unique ticket identifier (format: TKT-########)"
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["email", "chat", "phone"],
+      "description": "Communication channel"
+    },
+    "issue_type": {
+      "type": "string",
+      "enum": ["billing", "technical", "account", "feature_request", "other"],
+      "description": "Category of the issue"
+    },
+    "resolution_time_minutes": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 10080,
+      "description": "Time to resolve in minutes (max 1 week)"
+    },
+    "severity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Severity level (1=Critical, 5=Trivial)"
+    },
+    "ai_automated": {
+      "type": "boolean",
+      "description": "Whether ticket was resolved by AI"
+    }
+  }
+}
